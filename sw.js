@@ -1,4 +1,4 @@
-var CACHE_NAME = 'fibrix-v3';
+var CACHE_NAME = 'fibrix-v4';
 var urlsToCache = [
   '/',
   '/index.html',
@@ -10,8 +10,7 @@ var urlsToCache = [
   '/blog.html',
   '/feed.xml',
   '/assets/css/style.css',
-  '/assets/images/logo-primary.png',
-  '/assets/images/logo-footer.png'
+  '/assets/images/logo2-primary.png'
 ];
 
 // Install

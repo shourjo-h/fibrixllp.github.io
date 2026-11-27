@@ -95,8 +95,7 @@ fibrixllp.github.io/
 │   └── images/
 │       ├── authors/            (Author avatars)
 │       ├── blog/               (Blog featured images)
-│       ├── logo-primary.png    (Header & favicon)
-│       └── logo-footer.png     (Footer)
+│       └── logo2-primary.png   (Header, footer & favicon)
 ├── data/
 │   └── iptvchannel.csv         (IPTV channel data source)
 ├── index.html
@@ -118,8 +117,7 @@ fibrixllp.github.io/
 
 ## Logos
 
-- **Header / Favicon:** `assets/images/logo-primary.png`
-- **Footer:** `assets/images/logo-footer.png`
+- **Site logo:** `assets/images/logo2-primary.png`
 
 ## Contact Form
 
