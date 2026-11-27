@@ -95,7 +95,8 @@ fibrixllp.github.io/
 │   └── images/
 │       ├── authors/            (Author avatars)
 │       ├── blog/               (Blog featured images)
-│       └── logo2-primary.png   (Header, footer & favicon)
+│       ├── logo2-horizontal.png (Header & footer wordmark)
+│       └── logo2-primary.png   (Favicon & app icons)
 ├── data/
 │   └── iptvchannel.csv         (IPTV channel data source)
 ├── index.html
@@ -117,7 +118,8 @@ fibrixllp.github.io/
 
 ## Logos
 
-- **Site logo:** `assets/images/logo2-primary.png`
+- **Header / Footer:** `assets/images/logo2-horizontal.png`
+- **Favicon / App icons:** `assets/images/logo2-primary.png`
 
 ## Contact Form
 
@@ -139,7 +141,7 @@ Bill payments are handled externally at **[pay.fibrixllp.org](https://pay.fibrix
 ## UI Features
 
 - **Collapsible header** — hides on scroll down, shows on scroll up (all pages, all screen sizes)
-- **Navigation** — Home, IPTV, OTT, About Us, Contact Us, Blog, Pay Bill (IPTV & OTT link to homepage anchors from other pages)
+- **Navigation** — Home, IPTV, OTT, About Us, Contact Us, Blog (IPTV & OTT link to homepage anchors from other pages)
 - **Dark mode** — moon/sun toggle in header, persisted via localStorage, respects `prefers-color-scheme`
 - **Page loader** — spinner overlay that fades out on page load
 - **Scroll reveal** — sections animate in as they enter the viewport (IntersectionObserver)
