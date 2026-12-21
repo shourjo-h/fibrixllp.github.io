@@ -714,6 +714,25 @@ ul {
   flex-wrap: wrap;
 }
 
+.network-badge {
+  display: inline-grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.625rem;
+  max-width: 100%;
+  margin-top: 1rem;
+  color: #cdd4e0;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.network-badge strong {
+  color: #fff;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
 .hero-visual {
   display: flex;
   align-items: center;
