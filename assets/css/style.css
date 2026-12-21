@@ -540,6 +540,30 @@ ul {
   text-align: center;
 }
 
+@media (width > 768px) {
+  :root {
+    --domain-notice-height: 1.125rem;
+  }
+
+  .domain-notice {
+    overflow: hidden;
+    padding-block: 0;
+    line-height: var(--domain-notice-height);
+  }
+}
+
+@media (width > 768px) and (prefers-reduced-motion: no-preference) {
+  .domain-notice span {
+    display: inline-block;
+    animation: domain-notice-slide 4s ease-out;
+  }
+}
+
+@keyframes domain-notice-slide {
+  from { transform: translateX(24vw); }
+  to { transform: translateX(0); }
+}
+
 .header .container {
   display: flex;
   align-items: center;
