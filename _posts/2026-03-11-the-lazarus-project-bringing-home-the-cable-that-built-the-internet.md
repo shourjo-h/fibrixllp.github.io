@@ -18,7 +18,7 @@ In 1988, a consortium of telecommunications giants did something that changed th
 
 Now, in 2026, we are finally bringing it home. This isn't just a salvage operation; it is **telecommunications archaeology**.
 
-[![Map of the TAT-8 fiber-optic trans-Atlantic 280-Mb/s cable](/assets/images/blog/72675.jpg "Map of the TAT-8 fiber-optic trans-Atlantic 280-Mb/s cable")](https://fibrixllp.org/assets/images/blog/72675.jpg)
+[![Map of the TAT-8 fiber-optic trans-Atlantic 280-Mb/s cable](/assets/images/blog/72675.jpg "Map of the TAT-8 fiber-optic trans-Atlantic 280-Mb/s cable")]({{ '/assets/images/blog/72675.jpg' | absolute_url }})
 
 ## The 18-Month Phenomenon
 

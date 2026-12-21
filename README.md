@@ -1,6 +1,6 @@
 # Fibrix Broadband - Website
 
-Official website for **[fibrixllp.org](https://fibrixllp.org)** - Fibrix Broadband, a broadband internet, IPTV, and networking hardware provider based in Joynagar Mojilpur, South 24 Parganas, West Bengal.
+Official website for **[fibrix.net](https://fibrix.net)** - Fibrix Broadband, a broadband internet, IPTV, and networking hardware provider based in Joynagar Mojilpur, South 24 Parganas, West Bengal.
 
 **Fibrix Broadband** is the brand name of **Fibrix LLP** (LLP ID: ACT-8822).
 
@@ -162,12 +162,12 @@ Hosted on **GitHub Pages** with a custom domain.
 
 - **Repository:** `shourjo-h/fibrixllp.github.io`
 - **Branch:** `main`
-- **Custom domain:** `fibrixllp.org`
+- **Custom domain:** `fibrix.net`
 - **CNAME file:** included
 
 ### DNS Configuration
 
-**A Records** (for fibrixllp.org):
+**A Records** (for fibrix.net):
 ```
 185.199.108.153
 185.199.109.153
