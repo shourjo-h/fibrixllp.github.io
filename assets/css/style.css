@@ -28,6 +28,7 @@
   --footer-bg: #1a1a2e;
   --input-bg: #ffffff;
   --light-bg: #f7f8fa;
+  --domain-notice-height: 1.5rem;
 }
 
 /* ===== DARK MODE ===== */
@@ -68,11 +69,11 @@
 
 /* Compensate for fixed header: push page content down */
 [data-theme="dark"] .hero {
-  padding-top: calc(5rem + 70px);
+  padding-top: calc(5rem + 70px + var(--domain-notice-height));
 }
 
 [data-theme="dark"] .page-header {
-  padding-top: calc(3rem + 70px);
+  padding-top: calc(3rem + 70px + var(--domain-notice-height));
 }
 
 [data-theme="dark"] .hamburger span {
@@ -527,6 +528,16 @@ ul {
 .header.header-scrolled {
   background: var(--white);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.domain-notice {
+  min-height: var(--domain-notice-height);
+  padding: 0.125rem 0.75rem;
+  background: var(--primary-dark);
+  color: #fff;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  text-align: center;
 }
 
 .header .container {
