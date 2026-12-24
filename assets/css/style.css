@@ -1141,6 +1141,143 @@ ul {
   color: var(--primary);
 }
 
+/* ===== BROADBAND COMPARISON ===== */
+.broadband-plans {
+  background: var(--white);
+  scroll-margin-top: 6rem;
+}
+
+.broadband-filters,
+.broadband-results,
+.broadband-note {
+  max-width: 56rem;
+  margin-inline: auto;
+}
+
+.broadband-plans [hidden] {
+  display: none;
+}
+
+.broadband-filters {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  padding: 0.75rem;
+  border-block: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.broadband-filters label {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.broadband-filters select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--text);
+  font: inherit;
+}
+
+.broadband-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text);
+}
+
+.broadband-table + .broadband-table:not([hidden]) {
+  margin-top: 1.5rem;
+}
+
+.broadband-table caption {
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--primary);
+  text-align: left;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.broadband-table small {
+  color: var(--text-light);
+  font-weight: 400;
+  font-size: 0.8125rem;
+}
+
+.broadband-table caption small {
+  margin-inline-start: 0.5rem;
+}
+
+.broadband-table :is(th, td) {
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+}
+
+.broadband-table thead th {
+  color: var(--text-light);
+  font-size: 0.8125rem;
+}
+
+.broadband-table thead th:first-child {
+  width: 46%;
+}
+
+.broadband-table .broadband-group th {
+  background: var(--section-alt-bg);
+  font-size: 0.875rem;
+}
+
+.broadband-table th[scope="row"] small {
+  display: block;
+}
+
+.broadband-table td:nth-child(2) {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.broadband-table a,
+.broadband-note a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.broadband-table a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font-size: 0.875rem;
+}
+
+.broadband-note {
+  margin-top: 1rem;
+  color: var(--text-light);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 560px) {
+  .broadband-filters {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .broadband-table :is(th, td) {
+    padding: 0.4rem 0.35rem;
+  }
+
+  .broadband-table a {
+    min-height: 44px;
+  }
+}
+
 /* ===== PLAN TABS ===== */
 .plan-tabs {
   display: flex;

@@ -8,7 +8,7 @@ Official website for **[fibrix.net](https://fibrix.net)** - Fibrix Broadband, a 
 
 | Page | File | Description |
 |------|------|-------------|
-| Home | `index.html` | Hero, services, broadband plans (4 duration tabs), OTT platforms, IPTV packages, hardware catalog, CTA |
+| Home | `index.html` | Hero, services, broadband plan comparison, OTT platforms, IPTV packages, hardware catalog, CTA |
 | About Us | `about.html` | Company info, team, mission ("Internet for All"), vision, values |
 | Contact Us | `contact.html` | Contact form (Google Form integration) & company details |
 | Privacy Policy | `privacy-policy.html` | Data collection, usage, and privacy practices |
@@ -19,7 +19,7 @@ Official website for **[fibrix.net](https://fibrix.net)** - Fibrix Broadband, a 
 
 ## Broadband Plans
 
-Plans are available in **Monthly**, **Quarterly (90 days)**, **Half-Yearly (180 days)**, and **Yearly (365 days)** durations with tabbed UI.
+The comparison shows total prices for **Monthly**, **Quarterly (90 days)**, **Half-Yearly (180 days)**, and **Yearly (365 days)** plans. Filter by billing term or package.
 
 ### Monthly Plans
 
@@ -145,7 +145,7 @@ Account management and bill payments are handled at **[my.fibrix.net](https://my
 - **Dark mode** — moon/sun toggle in header, persisted via localStorage, respects `prefers-color-scheme`
 - **Page loader** — spinner overlay that fades out on page load
 - **Scroll reveal** — sections animate in as they enter the viewport (IntersectionObserver)
-- **Plan duration tabs** — pill-style Monthly / Quarterly / Half-Yearly / Yearly switcher
+- **Broadband comparison** — filter by billing term and package to compare speed and total price
 - **OTT platform tabs** — Premium / Prime Plus toggle with text-only grid
 - **IPTV expandable cards** — "View Channel List" button reveals categorised channel grid per package
 - **IPTV channel search** — real-time search bar to look up any channel across all 4 packs with ✓/✗ availability table
@@ -193,7 +193,7 @@ www -> shourjo-h.github.io
 
 ## Customisation
 
-- **Broadband plans & pricing:** Edit plan cards in `index.html` (inside `.plan-tab-content` divs)
+- **Broadband plans & pricing:** Edit the plan rows in `_includes/broadband-plans.html`.
 - **IPTV packages:** Edit IPTV cards in `index.html` (inside `#iptv` section); update `data/iptvchannel.csv` for reference
 - **Brand color:** `#c11111` — edit CSS variables in `assets/css/style.css`
 - **Contact form:** Update Google Form entry IDs in `contact.html` if form fields change
