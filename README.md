@@ -134,9 +134,9 @@ The contact form submits to a Google Form via `fetch` (no-cors POST). Entry IDs:
 | Subject | `entry.1065936945` |
 | Message | `entry.1467988090` |
 
-## Payment Portal
+## Customer Portal (MyFibrix)
 
-Bill payments are handled externally at **[pay.fibrixllp.org](https://pay.fibrixllp.org/customer_portal)**.
+Account management and bill payments are handled at **[my.fibrix.net](https://my.fibrix.net)**. The site links to it from the header nav, footer quick links, and homepage CTA.
 
 ## UI Features
 
