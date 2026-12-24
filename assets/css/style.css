@@ -29,6 +29,7 @@
   --input-bg: #ffffff;
   --light-bg: #f7f8fa;
   --domain-notice-height: 1.5rem;
+  --header-bar-height: 70px;
 }
 
 /* ===== DARK MODE ===== */
@@ -69,11 +70,11 @@
 
 /* Compensate for fixed header: push page content down */
 [data-theme="dark"] .hero {
-  padding-top: calc(5rem + 70px + var(--domain-notice-height));
+  padding-top: calc(5rem + var(--header-bar-height) + var(--domain-notice-height));
 }
 
 [data-theme="dark"] .page-header {
-  padding-top: calc(3rem + 70px + var(--domain-notice-height));
+  padding-top: calc(3rem + var(--header-bar-height) + var(--domain-notice-height));
 }
 
 [data-theme="dark"] .hamburger span {
@@ -725,6 +726,14 @@ ul {
   font-size: 0.8125rem;
   line-height: 1.35;
   text-align: left;
+}
+
+@media (min-width: 993px) {
+  .network-badge {
+    display: grid;
+    width: fit-content;
+    margin-inline: auto;
+  }
 }
 
 .network-badge strong {
@@ -2203,6 +2212,10 @@ ul {
 }
 
 @media (max-width: 768px) {
+  :root {
+    --header-bar-height: 50px;
+  }
+
   .header .container {
     padding: 0.2rem 1rem;
     min-height: 50px;
@@ -2371,7 +2384,16 @@ ul {
   }
 
   .hero-stats {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+
+  .stat-box {
+    padding: 1rem 0.75rem;
+  }
+
+  .stat-box .stat-number {
+    font-size: 1.6rem;
   }
 
   .channel-grid {
