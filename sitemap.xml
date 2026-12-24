@@ -1,17 +1,19 @@
 ---
 layout: null
+sitemap: false
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  {% assign public_paths = '/,/about.html,/contact.html,/privacy-policy.html,/terms.html,/refund-policy.html,/blog.html' | split: ',' %}
-  {% for path in public_paths %}
+{%- for page in site.html_pages -%}
+  {%- if page.sitemap == false or page.url contains '/admin/' -%}{%- continue -%}{%- endif %}
   <url>
-    <loc>{{ path | absolute_url | xml_escape }}</loc>
+    <loc>{{ page.url | absolute_url | xml_escape }}</loc>
   </url>
-  {% endfor %}
-  {% for post in site.posts %}
+{%- endfor -%}
+{%- for post in site.posts %}
   <url>
     <loc>{{ post.url | absolute_url | xml_escape }}</loc>
+    <lastmod>{{ post.date | date_to_xmlschema }}</lastmod>
   </url>
-  {% endfor %}
+{%- endfor %}
 </urlset>
