@@ -8,6 +8,7 @@ permalink: /blog/:title/
 
 include:
   - .well-known
+  - _redirects
 
 defaults:
   - scope:
