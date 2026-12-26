@@ -15,7 +15,7 @@ Official website for **[fibrix.net](https://fibrix.net)** - Fibrix Broadband, a 
 | Terms & Conditions | `terms.html` | Service terms for broadband & hardware |
 | Refund Policy | `refund-policy.html` | Refund & cancellation for services & hardware |
 | Blog | `blog.html` | Blog listing page with latest posts (Jekyll Liquid loop) |
-| Blog Posts | `_posts/*.md` | Markdown blog articles (Jekyll + Sveltia CMS) |
+| Blog Posts | `_posts/*.md` | Markdown blog articles, authored locally and pushed through Git |
 
 ## Broadband Plans
 
@@ -68,7 +68,7 @@ Listed as a catalog (no e-commerce): Routers & Switches, ONU/ONT Devices, GPON/E
 fibrixllp.github.io/
 ├── _config.yml                 (Jekyll configuration)
 ├── _data/
-│   └── authors/                (Author records managed by the CMS)
+│   └── authors/                (Local author records)
 ├── _includes/
 │   ├── head.html               (Parameterised <head> with SEO)
 │   ├── header.html             (Nav with active page detection)
@@ -87,9 +87,6 @@ fibrixllp.github.io/
 │   ├── 2026-01-15-welcome-to-fibrix-broadband.md
 │   ├── 2026-01-20-choosing-the-right-broadband-plan.md
 │   └── 2026-01-28-what-is-iptv-and-why-you-need-it.md
-├── admin/
-│   ├── index.html              (Sveltia CMS admin panel)
-│   └── config.yml              (CMS collections & fields)
 ├── assets/
 │   ├── css/
 │   │   └── style.css
@@ -153,7 +150,7 @@ Account management and bill payments are handled at **[my.fibrix.net](https://my
 - **WhatsApp integration** — floating chat button on all pages
 - **Mobile-first responsive** — hamburger nav, stacked grids, optimised touch targets
 - **Blog** — Jekyll-powered blog with multi-author support, reading time, social sharing, related posts, tags, and featured images
-- **Sveltia CMS** — visual blog editor at `/admin/` for creating and editing posts via GitHub
+- **Git-based blog editing** — posts are written as Markdown and published with Git pushes
 - **PWA installable** — manifest.json + service worker for offline caching and Add to Home Screen
 
 ## Hosting & Deployment
@@ -227,7 +224,7 @@ The VM serves the built site directly with valid HTTPS. As of 2026-12-26, the pr
 ## Tech Stack
 
 - **Jekyll** — static site generator, built on the VM
-- **Sveltia CMS** — visual content management (GitHub backend, Cloudflare Worker authentication)
+- **GitHub Pages or static hosting** — source content is deployed as Jekyll output
 - HTML5 + CSS3 + vanilla JavaScript
 - Google Fonts (Inter, weights 400–800)
 - Nginx on Debian 12, behind Cloudflare
