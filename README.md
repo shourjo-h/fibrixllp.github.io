@@ -15,7 +15,7 @@ Official website for **[fibrix.net](https://fibrix.net)** - Fibrix Broadband, a 
 | Terms & Conditions | `terms.html` | Service terms for broadband & hardware |
 | Refund Policy | `refund-policy.html` | Refund & cancellation for services & hardware |
 | Blog | `blog.html` | Blog listing page with latest posts (Jekyll Liquid loop) |
-| Blog Posts | `_posts/*.md` | Markdown blog articles (Jekyll + Decap CMS) |
+| Blog Posts | `_posts/*.md` | Markdown blog articles (Jekyll + Sveltia CMS) |
 
 ## Broadband Plans
 
@@ -68,12 +68,13 @@ Listed as a catalog (no e-commerce): Routers & Switches, ONU/ONT Devices, GPON/E
 fibrixllp.github.io/
 ├── _config.yml                 (Jekyll configuration)
 ├── _data/
-│   └── authors.yml             (Multi-author data: shourjo, arka)
+│   └── authors/                (Author records managed by the CMS)
 ├── _includes/
 │   ├── head.html               (Parameterised <head> with SEO)
 │   ├── header.html             (Nav with active page detection)
 │   ├── footer.html             (4-column footer)
 │   ├── scripts.html            (Common JS: menu, header, loader, dark mode)
+│   ├── broadband-plans.html    (Filterable billing-term/package comparison)
 │   ├── jsonld-homepage.html    (LocalBusiness structured data)
 │   ├── reading-time.html       (Auto reading time calc)
 │   ├── share-buttons.html      (WhatsApp, Facebook, X sharing)
@@ -87,7 +88,7 @@ fibrixllp.github.io/
 │   ├── 2026-01-20-choosing-the-right-broadband-plan.md
 │   └── 2026-01-28-what-is-iptv-and-why-you-need-it.md
 ├── admin/
-│   ├── index.html              (Decap CMS admin panel)
+│   ├── index.html              (Sveltia CMS admin panel)
 │   └── config.yml              (CMS collections & fields)
 ├── assets/
 │   ├── css/
@@ -110,7 +111,6 @@ fibrixllp.github.io/
 ├── Gemfile                     (Jekyll dependencies)
 ├── manifest.json               (PWA manifest)
 ├── sw.js                       (Service worker)
-├── CNAME
 ├── robots.txt
 ├── sitemap.xml                 (Auto-generated with Liquid)
 └── README.md
@@ -153,32 +153,58 @@ Account management and bill payments are handled at **[my.fibrix.net](https://my
 - **WhatsApp integration** — floating chat button on all pages
 - **Mobile-first responsive** — hamburger nav, stacked grids, optimised touch targets
 - **Blog** — Jekyll-powered blog with multi-author support, reading time, social sharing, related posts, tags, and featured images
-- **Decap CMS** — visual blog editor at `/admin/` for creating and editing posts via GitHub
+- **Sveltia CMS** — visual blog editor at `/admin/` for creating and editing posts via GitHub
 - **PWA installable** — manifest.json + service worker for offline caching and Add to Home Screen
 
 ## Hosting & Deployment
 
-Hosted on **GitHub Pages** with a custom domain.
+The public site is generated with Jekyll and served as static files by Nginx on the Debian 12 VM `robimobile`. Cloudflare proxies public traffic and provides HTTPS. GitHub is the source repository and CMS backend; GitHub Pages is no longer the production origin.
 
-- **Repository:** `shourjo-h/fibrixllp.github.io`
-- **Branch:** `main`
-- **Custom domain:** `fibrix.net`
-- **CNAME file:** included
+- **Source repository:** `shourjo-h/fibrixllp.github.io`, branch `main`
+- **Source checkout:** `/opt/fibrix/landing`
+- **Jekyll build output:** `/opt/fibrix/build`
+- **Nginx document root:** `/var/www/fibrix/current`, a symlink to a release directory
+- **Cloudflare Origin certificate:** `/etc/ssl/cloudflare/fibrix.net/origin.crt` and `origin.key`
+- **Cloudflare SSL mode:** Full (strict)
 
-### DNS Configuration
+Fibrix uses its own Nginx virtual hosts on ports 80 and 443. The same Nginx instance also serves the Rabi Mobile application; its existing upstreams are separate and must not be changed for Fibrix deployments. Fibrix is static and has no application upstream port.
 
-**A Records** (for fibrix.net):
-```
-185.199.108.153
-185.199.109.153
-185.199.110.153
-185.199.111.153
+### DNS and Related Hosts
+
+- `fibrix.net`: proxied A/AAAA records point to the VM.
+- `www.fibrix.net`: proxied CNAME to `fibrix.net`; redirects to the apex hostname.
+- `fibrixllp.org` and `www.fibrixllp.org`: proxied aliases that permanently redirect to `fibrix.net`.
+- `info@fibrixllp.org`: email remains on the old domain; keep its MX, SPF, DKIM, and DMARC records intact.
+- `my.fibrix.net`: customer portal CNAME to `portal.jazenetworks.com`, DNS-only.
+
+### Manual Deployment
+
+There is no automatic production deploy workflow. From a root shell on the VM, pull the private repository with its read-only deploy key, build Jekyll as `fibrix-deploy`, and publish the build to a timestamped release. Nginx serves the `current` symlink, so deployment does not require an Nginx reload.
+
+```bash
+sudo -u fibrix-deploy env \
+	GIT_SSH_COMMAND='ssh -i /opt/fibrix/.ssh/github_deploy_key -o IdentitiesOnly=yes' \
+	git -C /opt/fibrix/landing pull --ff-only origin main
+
+sudo -u fibrix-deploy -H bash -lc \
+	'cd /opt/fibrix/landing && bundle exec jekyll build --destination /opt/fibrix/build'
+
+release="$(date -u +%Y%m%d-%H%M%S)"
+sudo install -d -o fibrix-deploy -g www-data -m 755 "/var/www/fibrix/releases/$release"
+sudo cp -a /opt/fibrix/build/. "/var/www/fibrix/releases/$release/"
+sudo chown -R fibrix-deploy:www-data "/var/www/fibrix/releases/$release"
+sudo find "/var/www/fibrix/releases/$release" -type d -exec chmod 755 {} +
+sudo find "/var/www/fibrix/releases/$release" -type f -exec chmod 644 {} +
+sudo rm -f /var/www/fibrix/current.next
+sudo ln -s "releases/$release" /var/www/fibrix/current.next
+sudo mv -Tf /var/www/fibrix/current.next /var/www/fibrix/current
 ```
 
-**CNAME** (for www):
-```
-www -> shourjo-h.github.io
-```
+After deploying, check `https://fibrix.net/`, `/robots.txt`, and `/sitemap.xml`. To roll back, repoint `current` to a previous release under `/var/www/fibrix/releases/`.
+
+### Current Cutover Status
+
+The VM serves the built site directly with valid HTTPS. As of 2026-12-26, the proxied public site is returning Cloudflare error 525 while the direct origin returns 200. Resolve the Cloudflare-to-origin TLS handshake before considering the public cutover complete.
 
 ## SEO
 
@@ -200,11 +226,11 @@ www -> shourjo-h.github.io
 
 ## Tech Stack
 
-- **Jekyll** — static site generator (GitHub Pages native)
-- **Decap CMS** — visual content management (GitHub backend, PKCE auth)
+- **Jekyll** — static site generator, built on the VM
+- **Sveltia CMS** — visual content management (GitHub backend, Cloudflare Worker authentication)
 - HTML5 + CSS3 + vanilla JavaScript
 - Google Fonts (Inter, weights 400–800)
-- GitHub Pages hosting
+- Nginx on Debian 12, behind Cloudflare
 - Google Forms backend for contact form
 - PWA (Progressive Web App) with service worker (`sw.js`) and `manifest.json`
 - RSS feed (`feed.xml`)
