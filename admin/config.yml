@@ -2,7 +2,7 @@ backend:
   name: github
   repo: shourjo-h/fibrixllp.github.io
   branch: main
-  base_url: https://proud-smoke-de68.fibrix-llp.workers.dev
+  base_url: https://auth.fibrix.net
   cms_label_prefix: cms/
 
 media_folder: "assets/images/blog"
