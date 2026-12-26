@@ -1,0 +1,25 @@
+# Fibrix Broadband
+
+> Fibrix Broadband provides FTTH internet, leased lines, OTT bundles, IPTV packages, and networking hardware in West Bengal, India.
+
+## Main pages
+
+- [Homepage](https://fibrix.net/)
+- [About Us](https://fibrix.net/about.html)
+- [Broadband Plans](https://fibrix.net/#plans)
+- [IPTV Plans](https://fibrix.net/iptv.html)
+- [OTT Platforms](https://fibrix.net/#ott)
+- [Blog](https://fibrix.net/blog.html)
+- [Contact Us](https://fibrix.net/contact.html)
+
+## Blog
+
+- [Welcome to Fibrix Broadband](https://fibrix.net/blog/welcome-to-fibrix-broadband/)
+- [Choosing the Right Broadband Plan](https://fibrix.net/blog/choosing-the-right-broadband-plan/)
+- [What Is IPTV](https://fibrix.net/blog/what-is-iptv-and-why-you-need-it/)
+
+## Legal
+
+- [Privacy Policy](https://fibrix.net/privacy-policy.html)
+- [Terms and Conditions](https://fibrix.net/terms.html)
+- [Refund Policy](https://fibrix.net/refund-policy.html)

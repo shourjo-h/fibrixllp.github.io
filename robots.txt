@@ -4,4 +4,6 @@ layout: null
 User-agent: *
 Allow: /
 
+LLMs-Txt: {{ '/llms.txt' | absolute_url }}
+AI-Catalog: {{ '/.well-known/ai-catalog.json' | absolute_url }}
 Sitemap: {{ '/sitemap.xml' | absolute_url }}

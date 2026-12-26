@@ -734,6 +734,10 @@ ul {
     width: fit-content;
     margin-inline: auto;
   }
+
+  .hero-buttons {
+    justify-content: center;
+  }
 }
 
 .network-badge strong {

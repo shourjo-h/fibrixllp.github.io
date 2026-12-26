@@ -8,6 +8,7 @@ permalink: /blog/:title/
 
 include:
   - admin
+  - .well-known
 
 defaults:
   - scope:

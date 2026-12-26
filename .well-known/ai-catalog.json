@@ -1,0 +1,26 @@
+{
+  "name": "Fibrix Broadband resources",
+  "description": "Official website resources and documentation for Fibrix Broadband.",
+  "resources": [
+    {
+      "name": "Homepage",
+      "uri": "https://fibrix.net/"
+    },
+    {
+      "name": "Broadband plans",
+      "uri": "https://fibrix.net/#plans"
+    },
+    {
+      "name": "IPTV plans",
+      "uri": "https://fibrix.net/iptv.html"
+    },
+    {
+      "name": "Contact",
+      "uri": "https://fibrix.net/contact.html"
+    },
+    {
+      "name": "LLM resource summary",
+      "uri": "https://fibrix.net/llms.txt"
+    }
+  ]
+}
